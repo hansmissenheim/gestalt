@@ -17,6 +17,9 @@ winget install -e --id Microsoft.PowerShell
 winget install -e --id Starship.Starship
 winget install -e --id jdx.mise
 winget install -e --id Deskflow.Deskflow
+winget install -e --id LGUG2Z.komorebi
+winget install -e --id Microsoft.PowerToys
+winget install -e --id AutoHotkey.AutoHotkey
 ```
 
 | App | Why |
@@ -24,6 +27,29 @@ winget install -e --id Deskflow.Deskflow
 | Git, GitHub CLI, chezmoi | Needed to apply the dotfiles |
 | NanaZip | Opens `.7z` and other archives. The built-in `tar` failed on a large `.7z` with a "truncated" error although the file was fine |
 | PowerShell 7, Starship, mise | Shell, prompt and dev tool versions. Their settings are in the dotfiles. mise also installs the Visual C++ runtime |
+
+### Tiling and shortcuts
+
+komorebi tiles the windows, PowerToys provides the search box and AutoHotkey provides the keys. The dotfiles hold all three setups. komorebi is free for personal use only.
+
+Open `%USERPROFILE%\.config\autohotkey\hotkeys.ahk` to start everything. Stop it and restore the windows with **Win+Shift+Esc**.
+
+| Keys | Action |
+|---|---|
+| Win+Space | Search |
+| Win+Enter | New terminal |
+| Win+B | Ardia |
+| Win+arrows | Move between windows |
+| Win+Shift+arrows | Move the window |
+| Win+1 to 5 | Switch workspace |
+| Win+Shift+1 to 5 | Send the window to a workspace |
+| Win+F | Fill the screen with the window, or undo |
+| Win+T | Float the window, or tile it again |
+| Win+- and Win+= | Resize |
+| Win+W | Close the window |
+| Win+Shift+P | Pause tiling |
+
+The keys step aside while Deskflow has the mouse on the MacBook.
 
 ### Deskflow
 
