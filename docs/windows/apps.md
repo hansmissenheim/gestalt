@@ -58,6 +58,12 @@ Get-FileHash .\Ardia-*-windows-x64-setup.exe
 
 Make it the default in **Settings → Apps → Default apps → Ardia → Set default**.
 
+### Maple Mono NF CN
+
+Terminal font, the same as on macOS. winget doesn't have it, so download `MapleMono-NF-CN.zip` from the [Maple Mono releases](https://github.com/subframe7536/maple-font/releases) and compare its hash with the one on the release page. Extract it, select all the `.ttf` files, then right-click and choose **Install for all users**.
+
+Remove it in **Settings → Personalization → Fonts**.
+
 ### Temporary browsers
 
 Installed on 2026-12-29 only to move old data into Ardia. Uninstall them once that's done.

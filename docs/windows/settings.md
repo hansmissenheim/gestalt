@@ -76,6 +76,17 @@ powercfg /setactive SCHEME_CURRENT
 
 To undo it, set the first value back to `1` (sleep).
 
+MyASUS then suggests opening the lid for the best performance, probably because a closed laptop sheds less heat. Dismiss it for everyday use, and open the lid for long gaming sessions.
+
+When plugged in, the screen turns off after 10 minutes and the laptop never sleeps by itself:
+
+```powershell
+powercfg /change monitor-timeout-ac 10
+powercfg /change standby-timeout-ac 0
+```
+
+A fresh install used 5 minutes for both.
+
 ## Remote Desktop
 
 Remote access configuration.
