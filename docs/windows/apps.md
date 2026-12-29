@@ -6,10 +6,19 @@ Update Windows and Microsoft Store apps before installing anything else.
 
 ## Winget
 
-Core apps installed via winget.
+Core apps installed via winget. Remove one with `winget uninstall --id <id> -e`.
 
 ```powershell
+winget install -e --id Git.Git
+winget install -e --id GitHub.cli
+winget install -e --id twpayne.chezmoi
+winget install -e --id M2Team.NanaZip
 ```
+
+| App | Why |
+|---|---|
+| Git, GitHub CLI, chezmoi | Needed to apply the dotfiles |
+| NanaZip | Opens `.7z` and other archives. The built-in `tar` failed on a large `.7z` with a "truncated" error although the file was fine |
 
 ## Scoop
 
@@ -32,3 +41,26 @@ Apps only available through the Store.
 ## Manual Installs
 
 Apps that can't be installed through a package manager.
+
+### Ardia
+
+Main browser. winget doesn't have it, so download the x64 installer from [ardia.dev/downloads](https://ardia.dev/downloads/). It installs per user into `%LOCALAPPDATA%\Programs\Ardia` and updates itself.
+
+The installer is unsigned, so it needs [Smart App Control](settings.md#smart-app-control) off. Compare its hash with the one on the GitHub release before running it:
+
+```powershell
+Get-FileHash .\Ardia-*-windows-x64-setup.exe
+```
+
+Make it the default in **Settings → Apps → Default apps → Ardia → Set default**.
+
+### Temporary browsers
+
+Installed on 2026-12-29 only to move old data into Ardia. Uninstall them once that's done.
+
+```powershell
+winget install -e --id Google.Chrome
+winget install -e --id Google.Chrome.Canary
+winget install -e --id Hibbiki.Chromium
+winget install -e --id ImputNet.Helium
+```

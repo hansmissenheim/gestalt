@@ -23,10 +23,10 @@ Global git configuration comes from the dotfiles repo (`~/.config/git/config`). 
 
 ### GitHub CLI
 
-Install with Scoop, then sign in with the token stored in gh's config file rather than Credential Manager:
+Install it, then sign in with the token stored in gh's config file rather than Credential Manager:
 
 ```powershell
-scoop install gh
+winget install -e --id GitHub.cli
 gh auth login -h github.com --insecure-storage --git-protocol https --web
 gh auth status
 ```
