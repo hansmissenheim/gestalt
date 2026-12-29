@@ -16,6 +16,7 @@ winget install -e --id M2Team.NanaZip
 winget install -e --id Microsoft.PowerShell
 winget install -e --id Starship.Starship
 winget install -e --id jdx.mise
+winget install -e --id Deskflow.Deskflow
 ```
 
 | App | Why |
@@ -23,6 +24,22 @@ winget install -e --id jdx.mise
 | Git, GitHub CLI, chezmoi | Needed to apply the dotfiles |
 | NanaZip | Opens `.7z` and other archives. The built-in `tar` failed on a large `.7z` with a "truncated" error although the file was fine |
 | PowerShell 7, Starship, mise | Shell, prompt and dev tool versions. Their settings are in the dotfiles. mise also installs the Visual C++ runtime |
+
+### Deskflow
+
+Shares the laptop's keyboard and mouse with the MacBook, which sits to the right of the monitor. The dotfiles set the layout and keep clipboard sharing off, so nothing copied crosses between work and personal computers.
+
+1. Apply the dotfiles, then open Deskflow. It starts sharing by itself.
+2. Allow it only on private networks. The installer opens the firewall on public ones too, so run this from an elevated prompt:
+
+    ```powershell
+    Set-NetFirewallRule -DisplayName 'Deskflow Server','Deskflow Client' -Profile Private
+    ```
+
+3. Set up the [MacBook](../macos/apps.md#deskflow).
+4. When each computer asks about the other's fingerprint, check that they match, then accept.
+
+Press **Scroll Lock** to keep the mouse on one computer, for example in a game.
 
 ## Scoop
 
