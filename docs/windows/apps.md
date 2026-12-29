@@ -13,12 +13,16 @@ winget install -e --id Git.Git
 winget install -e --id GitHub.cli
 winget install -e --id twpayne.chezmoi
 winget install -e --id M2Team.NanaZip
+winget install -e --id Microsoft.PowerShell
+winget install -e --id Starship.Starship
+winget install -e --id jdx.mise
 ```
 
 | App | Why |
 |---|---|
 | Git, GitHub CLI, chezmoi | Needed to apply the dotfiles |
 | NanaZip | Opens `.7z` and other archives. The built-in `tar` failed on a large `.7z` with a "truncated" error although the file was fine |
+| PowerShell 7, Starship, mise | Shell, prompt and dev tool versions. Their settings are in the dotfiles. mise also installs the Visual C++ runtime |
 
 ## Scoop
 

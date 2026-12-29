@@ -4,7 +4,20 @@ Current system settings applied after a fresh install.
 
 ## Display
 
-Resolution, refresh rate, and scaling. Values differ per machine — see notes.
+Resolution, refresh rate, and scaling. Values differ per machine.
+
+### Laptop with the desk monitor
+
+The laptop sits to the lower left of the monitor. In **Settings → System → Display**, choose **Extend these displays** and set:
+
+| Screen | Resolution | Refresh rate | Scale | Position |
+|---|---|---|---|---|
+| KOORUI G2721P (main display) | 2560 × 1440 | 144 Hz | 100% | Right |
+| Laptop screen | 1920 × 1200 | 60 Hz | 150% | Left, with its top edge level with the middle of the monitor |
+
+Set the refresh rate under **Advanced display**. While the screens mirror each other, 1440p only offers 60 Hz.
+
+Windows remembers a separate layout for the monitor alone, so check that it's also at 144 Hz with the lid closed. The monitor's full 200 Hz needs its DisplayPort input. Its HDMI inputs stop at 144 Hz.
 
 ## System
 
@@ -20,6 +33,22 @@ Checkpoint-Computer -Description 'Fresh install, before setup' -RestorePointType
 ```
 
 `RemoteSigned` lets local PowerShell scripts run, which chezmoi needs. Undo it with `Set-ExecutionPolicy Undefined -Scope CurrentUser`.
+
+### Secure Boot and encryption
+
+Turn on Secure Boot before encryption, because changing it later can make Windows ask for the recovery key.
+
+1. Shut down, hold **F2** and press the power button.
+2. Press **F7**, then set **Security → Secure Boot → Secure Boot Control** to **Enabled**. Save with **F10**.
+3. In Windows, turn on **Settings → Privacy & security → Device encryption**. Signing in with a Microsoft account can start it automatically.
+4. Save the [recovery key](https://account.microsoft.com/devices/recoverykey) in Bitwarden.
+
+Check both from an elevated prompt:
+
+```powershell
+Confirm-SecureBootUEFI
+manage-bde -status C:
+```
 
 ### Smart App Control
 
@@ -37,7 +66,15 @@ Per-device audio output configuration.
 
 ## Power & Sleep
 
-Power plan and sleep/wake behavior.
+Closing the lid does nothing when plugged in, so the laptop keeps running on the monitor. On battery it sleeps. Run from an elevated prompt:
+
+```powershell
+powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 1
+powercfg /setactive SCHEME_CURRENT
+```
+
+To undo it, set the first value back to `1` (sleep).
 
 ## Remote Desktop
 

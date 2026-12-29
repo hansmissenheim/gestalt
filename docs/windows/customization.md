@@ -14,7 +14,7 @@ Cursor scheme and size settings.
 
 ## Terminal
 
-Font and color scheme for Windows Terminal.
+The dotfiles set the colors, font size and default shell (PowerShell 7) for Windows Terminal.
 
 ## Bloatware Removal
 

@@ -11,7 +11,11 @@ wsl --set-default archlinux
 
 ## Dotfiles
 
-Dotfiles are managed with chezmoi. See the [dotfiles repo](https://github.com/hansmissenheim/dotfiles).
+Dotfiles are managed with chezmoi. See the [dotfiles repo](https://github.com/hansmissenheim/dotfiles). The repo is private, so [sign in to GitHub](#github-cli) first. Windows uses the `base` branch:
+
+```powershell
+chezmoi init --apply --branch base hansmissenheim
+```
 
 ## mise
 
