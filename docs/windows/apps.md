@@ -27,7 +27,7 @@ winget install -e --id Deskflow.Deskflow
 
 ### Deskflow
 
-Shares the laptop's keyboard and mouse with the MacBook, which sits to the right of the monitor. The dotfiles set the layout and keep clipboard sharing off, so nothing copied crosses between work and personal computers.
+Shares the laptop's keyboard and mouse with the MacBook, which sits to the right of the monitor. The clipboard is shared too, so anything copied on one can reach the other, passwords included. The dotfiles hold the settings and a starting layout. Rearrange the computers in the app.
 
 1. Apply the dotfiles, then open Deskflow. It starts sharing by itself.
 2. Allow it only on private networks. The installer opens the firewall on public ones too, so run this from an elevated prompt:
@@ -36,8 +36,16 @@ Shares the laptop's keyboard and mouse with the MacBook, which sits to the right
     Set-NetFirewallRule -DisplayName 'Deskflow Server','Deskflow Client' -Profile Private
     ```
 
-3. Set up the [MacBook](../macos/apps.md#deskflow).
-4. When each computer asks about the other's fingerprint, check that they match, then accept.
+3. Start it at sign-in. To undo this, delete the shortcut from `shell:startup`.
+
+    ```powershell
+    $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Startup'))\Deskflow.lnk")
+    $s.TargetPath = 'C:\Program Files\Deskflow\deskflow.exe'
+    $s.Save()
+    ```
+
+4. Set up the [MacBook](../macos/apps.md#deskflow).
+5. When each computer asks about the other's fingerprint, check that they match, then accept.
 
 Press **Scroll Lock** to keep the mouse on one computer, for example in a game.
 
@@ -65,7 +73,7 @@ Apps that can't be installed through a package manager.
 
 ### Ardia
 
-Main browser. winget doesn't have it, so download the x64 installer from [ardia.dev/downloads](https://ardia.dev/downloads/). It installs per user into `%LOCALAPPDATA%\Programs\Ardia` and updates itself.
+Main browser. The installer is the only option on Windows until [Ardia's winget package](https://github.com/microsoft/winget-pkgs/pull/509965) is approved. Download the x64 installer from [ardia.dev/downloads](https://ardia.dev/downloads/). It installs per user into `%LOCALAPPDATA%\Programs\Ardia` and updates itself.
 
 The installer is unsigned, so it needs [Smart App Control](settings.md#smart-app-control) off. Compare its hash with the one on the GitHub release before running it:
 
