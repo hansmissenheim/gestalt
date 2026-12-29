@@ -7,12 +7,45 @@ Enable and configure the built-in Windows OpenSSH server. Run everything on this
 ### Install
 
 ```powershell
-Add-WindowsCapability -Online -Name OpenSSH.Server
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 ```
+
+This is the built-in server, which Windows Update keeps patched. The GitHub and winget builds are newer, but Microsoft labels them previews.
+
+### Patch check
+
+Run Windows Update and restart after adding the feature, before starting the service. Builds older than the December 2026 update have a hole that lets anyone who can reach the server run code without logging in ([CVE-2026-125570](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570)).
+
+```powershell
+Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | ForEach-Object { "$($_.DisplayVersion) $($_.CurrentBuild).$($_.UBR)" }
+```
+
+| Version | Fixed from build |
+|---|---|
+| 24H2 | 26100.10248 |
+| 25H2 | 26200.10248 |
+| 26H1 | 28000.3779 |
+| 26H2 | 26300.10248 |
 
 ### sshd_config
 
-`C:\ProgramData\ssh\sshd_config` stays at the shipped default. The part that matters is its last block: members of the Administrators group read their keys from a shared file instead of `~\.ssh\authorized_keys` (see [Authorized Keys](#authorized-keys)).
+The shipped `C:\ProgramData\ssh\sshd_config` allows password logins. Once a [key login](#authorized-keys) works, back the file up and set these two options above the `Match` block:
+
+```text
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+```
+
+Check the file, then restart the service. Keep the current session open until a new one connects.
+
+```powershell
+& "$env:WINDIR\System32\OpenSSH\sshd.exe" -t
+Restart-Service sshd
+```
+
+To undo it, copy the backup over the file and restart the service.
+
+The rest stays at the default. Its last block matters: members of the Administrators group read their keys from a shared file instead of `~\.ssh\authorized_keys` (see [Authorized Keys](#authorized-keys)).
 
 ```text
 Match Group administrators

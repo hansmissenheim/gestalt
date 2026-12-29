@@ -16,5 +16,5 @@ A fresh Windows install should follow this sequence:
 
 | Machine | Hostname | Notes |
 |---|---|---|
-| Laptop | — | ASUS Vivobook |
+| Laptop | — | ASUS Vivobook S 14 (S5406SA), Windows 11 Home |
 | Desktop | — | — |
