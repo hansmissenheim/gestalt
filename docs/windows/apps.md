@@ -21,6 +21,8 @@ winget install -e --id LGUG2Z.komorebi
 winget install -e --id Microsoft.PowerToys
 winget install -e --id AutoHotkey.AutoHotkey
 winget install -e --id ImputNet.Helium
+winget install -e --id Valve.Steam
+winget install -e --id Discord.Discord
 ```
 
 | App | Why |
@@ -28,6 +30,10 @@ winget install -e --id ImputNet.Helium
 | Git, GitHub CLI, chezmoi | Needed to apply the dotfiles |
 | NanaZip | Opens `.7z` and other archives. The built-in `tar` failed on a large `.7z` with a "truncated" error although the file was fine |
 | PowerShell 7, Starship, mise | Shell, prompt and dev tool versions. Their settings are in the dotfiles. mise also installs the Visual C++ runtime |
+| Steam | Games. Asks for admin rights to install |
+| Discord | Chat and voice. Installs for the current user only, so don't run its install as admin |
+
+Steam and Discord both add themselves to sign-in. Turn that off in **Settings → Apps → Startup**. Uninstalling Steam also deletes the games in its folder.
 
 ### Helium
 
