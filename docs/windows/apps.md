@@ -34,6 +34,14 @@ komorebi tiles the windows, PowerToys provides the search box and AutoHotkey pro
 
 Open `%USERPROFILE%\.config\autohotkey\hotkeys.ahk` to start everything. Stop it and restore the windows with **Win+Shift+Esc**.
 
+Start it at sign-in. To undo this, delete the shortcut from `shell:startup`.
+
+```powershell
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Startup'))\Tiling and shortcuts.lnk")
+$s.TargetPath = "$env:USERPROFILE\.config\autohotkey\hotkeys.ahk"
+$s.Save()
+```
+
 | Keys | Action |
 |---|---|
 | Win+Space | Search |
