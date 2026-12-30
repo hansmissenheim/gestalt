@@ -23,6 +23,7 @@ winget install -e --id AutoHotkey.AutoHotkey
 winget install -e --id ImputNet.Helium
 winget install -e --id Valve.Steam
 winget install -e --id Discord.Discord
+winget install -e --id Tencent.VooVMeeting
 ```
 
 | App | Why |
@@ -32,6 +33,7 @@ winget install -e --id Discord.Discord
 | PowerShell 7, Starship, mise | Shell, prompt and dev tool versions. Their settings are in the dotfiles. mise also installs the Visual C++ runtime |
 | Steam | Games. Asks for admin rights to install |
 | Discord | Chat and voice. Installs for the current user only, so don't run its install as admin |
+| VooV Meeting | Video calls. The international edition of Tencent Meeting, which is a separate package. Adds an update service and allows itself through the firewall on private and domain networks |
 
 Steam and Discord both add themselves to sign-in. Turn that off in **Settings → Apps → Startup**. Uninstalling Steam also deletes the games in its folder.
 
