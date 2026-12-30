@@ -20,6 +20,7 @@ winget install -e --id Deskflow.Deskflow
 winget install -e --id LGUG2Z.komorebi
 winget install -e --id Microsoft.PowerToys
 winget install -e --id AutoHotkey.AutoHotkey
+winget install -e --id ImputNet.Helium
 ```
 
 | App | Why |
@@ -27,6 +28,12 @@ winget install -e --id AutoHotkey.AutoHotkey
 | Git, GitHub CLI, chezmoi | Needed to apply the dotfiles |
 | NanaZip | Opens `.7z` and other archives. The built-in `tar` failed on a large `.7z` with a "truncated" error although the file was fine |
 | PowerShell 7, Starship, mise | Shell, prompt and dev tool versions. Their settings are in the dotfiles. mise also installs the Visual C++ runtime |
+
+### Helium
+
+Main browser since 2026-12-30, because Ardia isn't reliable enough on Windows yet. Make it the default in **Settings → Apps → Default apps → Helium → Set default**.
+
+For a clean start, uninstall it and delete `%LOCALAPPDATA%\imput`, which holds every profile. Like other Chromium browsers it deletes history older than 90 days, so export anything worth keeping first.
 
 ### Tiling and shortcuts
 
@@ -46,7 +53,7 @@ $s.Save()
 |---|---|
 | Win+Space | Search |
 | Win+Enter | New terminal |
-| Win+B | Ardia |
+| Win+B | Helium |
 | Win+arrows | Move between windows |
 | Win+Shift+arrows | Move the window |
 | Win+1 to 5 | Switch workspace |
@@ -107,7 +114,7 @@ Apps that can't be installed through a package manager.
 
 ### Ardia
 
-Main browser. The installer is the only option on Windows until [Ardia's winget package](https://github.com/microsoft/winget-pkgs/pull/509965) is approved. Download the x64 installer from [ardia.dev/downloads](https://ardia.dev/downloads/). It installs per user into `%LOCALAPPDATA%\Programs\Ardia` and updates itself.
+Second browser, kept for agents to use. The installer is the only option on Windows until [Ardia's winget package](https://github.com/microsoft/winget-pkgs/pull/509965) is approved. Download the x64 installer from [ardia.dev/downloads](https://ardia.dev/downloads/). It installs per user into `%LOCALAPPDATA%\Programs\Ardia` and updates itself.
 
 The installer is unsigned, so it needs [Smart App Control](settings.md#smart-app-control) off. Compare its hash with the one on the GitHub release before running it:
 
@@ -115,7 +122,7 @@ The installer is unsigned, so it needs [Smart App Control](settings.md#smart-app
 Get-FileHash .\Ardia-*-windows-x64-setup.exe
 ```
 
-Make it the default in **Settings → Apps → Default apps → Ardia → Set default**.
+For a clean start, uninstall it and delete `%LOCALAPPDATA%\Ardia` and `%LOCALAPPDATA%\Ardia GPUI`.
 
 ### Maple Mono NF CN
 
@@ -125,11 +132,10 @@ Remove it in **Settings → Personalization → Fonts**.
 
 ### Temporary browsers
 
-Installed on 2026-12-29 only to move old data into Ardia. Uninstall them once that's done.
+Installed on 2026-12-29 only to get old data out of them. Uninstall them once that's done.
 
 ```powershell
 winget install -e --id Google.Chrome
 winget install -e --id Google.Chrome.Canary
 winget install -e --id Hibbiki.Chromium
-winget install -e --id ImputNet.Helium
 ```
