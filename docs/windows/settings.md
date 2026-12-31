@@ -56,6 +56,25 @@ Off, because it blocks unsigned apps such as Ardia and has no per-app exceptions
 
 Turn it off in **Windows Security → App & browser control → Smart App Control settings**. Defender and SmartScreen stay on.
 
+## Network Shares
+
+The NAS shares are pinned in File Explorer by address, without drive letters. They need no reconnecting at sign-in and don't show errors when the laptop is away from home.
+
+1. Save the login before opening any share. Windows can otherwise connect to a public share as a guest, and then refuse the private ones. Leave `/pass` empty so it asks for the password:
+
+    ```powershell
+    cmdkey /add:<server> /user:<user> /pass
+    ```
+
+2. Pin the shares:
+
+    ```powershell
+    $shell = New-Object -ComObject Shell.Application
+    '<share>', '<share>' | ForEach-Object { $shell.Namespace("\\<server>\$_").Self.InvokeVerb('pintohome') }
+    ```
+
+To undo it, right-click each share in File Explorer and choose **Unpin from Quick access**, then run `cmdkey /delete:<server>`.
+
 ## Mouse & Input
 
 Pointer speed, acceleration, and additional input settings.
