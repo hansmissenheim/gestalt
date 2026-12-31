@@ -24,6 +24,7 @@ winget install -e --id ImputNet.Helium
 winget install -e --id Valve.Steam
 winget install -e --id Discord.Discord
 winget install -e --id Tencent.VooVMeeting
+winget install -e --id Tencent.WeChat.Universal
 ```
 
 | App | Why |
@@ -34,6 +35,7 @@ winget install -e --id Tencent.VooVMeeting
 | Steam | Games. Asks for admin rights to install |
 | Discord | Chat and voice. Installs for the current user only, so don't run its install as admin |
 | VooV Meeting | Video calls. The international edition of Tencent Meeting, which is a separate package. Adds an update service and allows itself through the firewall on private and domain networks |
+| WeChat | Chat. The official app |
 
 Steam and Discord both add themselves to sign-in. Turn that off in **Settings → Apps → Startup**. Uninstalling Steam also deletes the games in its folder.
 
@@ -114,7 +116,15 @@ Install Scoop, then use it for CLI tools and fonts.
 
 ## Microsoft Store
 
-Apps only available through the Store.
+Apps only available through the Store. winget installs them by their Store ID. Remove one with `winget uninstall --id <id>`.
+
+```powershell
+winget install -e --id 9PPFK9B2FP5M --source msstore
+```
+
+| App | Why |
+|---|---|
+| Muse from Meta | Meta's personal AI agent, not the Muse Code command-line tool. It can ask to use files, apps, the camera, the microphone and location. Searching winget for "Muse" doesn't find it, so use the ID |
 
 ## Manual Installs
 
